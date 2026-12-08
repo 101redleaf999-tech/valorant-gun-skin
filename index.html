@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valorant Agent Mastery Rewards</title>
+<style>
+:root{
+  --bg:#0b0f1a; --bg2:#111827; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.1);
+  --text:#e8ecf4; --muted:#8b95a9; --red:#ff4655; --cyan:#4fd1ff; --gold:#ffd166;
+  --grad:linear-gradient(135deg,#ff4655,#ff7a59 55%,#ffd166);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);
+  min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(900px 500px at 15% -5%,rgba(255,70,85,.22),transparent 60%),
+             radial-gradient(800px 500px at 90% 5%,rgba(79,209,255,.16),transparent 60%),
+             radial-gradient(700px 500px at 50% 100%,rgba(255,209,102,.08),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%)}
+.wrap{width:min(1240px,94%);margin:0 auto}
+
+/* header */
+header{padding:64px 0 28px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);font-size:13px;color:var(--muted);letter-spacing:.5px;backdrop-filter:blur(8px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(34px,5vw,60px);font-weight:800;margin:18px 0 10px;letter-spacing:-1px;line-height:1.1}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:19px;color:var(--muted);letter-spacing:1px}
+.sub{max-width:760px;margin:18px auto 0;color:#aab3c5;line-height:1.7;font-size:15px}
+
+/* level bar */
+.lvl{max-width:760px;margin:30px auto 0;display:flex;align-items:center;gap:14px}
+.lvl b{font-size:13px;color:var(--muted);font-weight:600}
+.lvl .track{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.lvl .fill{position:absolute;inset:0;width:0;background:var(--grad);border-radius:99px;box-shadow:0 0 18px rgba(255,70,85,.7);
+  animation:fill 1.8s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+.lvl .max{color:var(--gold);font-weight:800}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:34px 0 10px}
+.stat{padding:18px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;
+  backdrop-filter:blur(10px);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(255,70,85,.5);box-shadow:0 10px 30px rgba(255,70,85,.15)}
+.stat .n{font-size:30px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.6px;text-transform:uppercase}
+
+.note{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:16px 18px;border-radius:14px;
+  border:1px solid rgba(79,209,255,.3);background:rgba(79,209,255,.07);color:#c9eaff;font-size:14.5px;line-height:1.65}
+.note.warn{border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.06);color:#ffe8b0}
+.note .ic{font-size:20px;line-height:1.3}
+
+/* weapon distribution */
+.panel{margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);backdrop-filter:blur(10px)}
+.panel h2{font-size:16px;margin-bottom:16px;letter-spacing:.5px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
+.bar{display:grid;grid-template-columns:70px 1fr 24px;align-items:center;gap:10px;font-size:13.5px;color:#cfd6e6}
+.bar .t{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:9px;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar em{font-style:normal;color:var(--muted);text-align:right}
+
+/* controls */
+.controls{margin:34px 0 8px;display:flex;flex-direction:column;gap:14px}
+.search{position:relative}
+.search input{width:100%;padding:14px 18px 14px 46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  color:var(--text);font-size:15px;outline:none;transition:.25s}
+.search input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,70,85,.15)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-right:6px;min-width:62px}
+.chip{padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6e6;
+  font-size:13px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--red);color:#fff}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 18px rgba(255,70,85,.4)}
+.count{font-size:13px;color:var(--muted);margin:8px 2px 18px}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  overflow:hidden;opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s,border-color .3s,box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:rgba(255,70,85,.55);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,70,85,.15)}
+.card .no{position:absolute;top:12px;left:14px;font-size:12px;color:var(--muted);letter-spacing:1px;z-index:3}
+.card .lvbadge{position:absolute;top:10px;right:12px;z-index:3;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;
+  background:rgba(255,209,102,.12);color:var(--gold);border:1px solid rgba(255,209,102,.35)}
+.imgbox{position:relative;margin:0;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;cursor:zoom-in;overflow:hidden;
+  background:radial-gradient(circle at 50% 55%,rgba(255,70,85,.18),transparent 62%),rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
+.imgbox img.main{max-width:86%;max-height:82%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6));
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s;position:relative;z-index:1}
+.imgbox:hover img.main{transform:scale(1.07) rotate(-1.5deg);filter:drop-shadow(0 16px 24px rgba(255,70,85,.45))}
+.imgbox.fail::after{content:attr(data-fallback);position:absolute;color:var(--muted);font-size:13px}
+.lens{position:absolute;z-index:4;pointer-events:none;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
+  box-shadow:0 0 0 1px rgba(255,70,85,.6);display:none}
+.hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);opacity:0;transition:.3s;z-index:3;
+  padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.45);white-space:nowrap}
+.imgbox:hover .hint{opacity:1}
+.info{padding:16px 18px 18px}
+.agent{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.agent h3{font-size:22px;letter-spacing:.3px}
+.role{font-size:11.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:#cfd6e6}
+.role.Controller{color:#7ee7a8;border-color:rgba(126,231,168,.4)}
+.role.Duelist{color:#ff7a8a;border-color:rgba(255,122,138,.4)}
+.role.Initiator{color:#ffd166;border-color:rgba(255,209,102,.4)}
+.role.Sentinel{color:#6fc7ff;border-color:rgba(111,199,255,.4)}
+.skin{margin-top:10px;font-size:15px;color:#fff;font-weight:600}
+.skin small{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:13px}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.kc{font-weight:700;color:var(--gold);font-size:15px}
+.links{display:flex;gap:10px}
+.links a{font-size:12.5px;color:#cfd6e6;text-decoration:none;padding:5px 11px;border-radius:9px;border:1px solid var(--line);transition:.2s}
+.links a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.empty{display:none;text-align:center;padding:60px 0;color:var(--muted);font-size:16px}
+
+/* hover zoom pane */
+#zoomPane{position:fixed;z-index:60;width:460px;height:320px;border-radius:16px;overflow:hidden;display:none;pointer-events:none;
+  border:1px solid rgba(255,70,85,.6);box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 40px rgba(255,70,85,.25);
+  background:radial-gradient(circle at 50% 50%,#1b2336,#0a0d16)}
+#zoomPane img{position:absolute;left:0;top:0;object-fit:contain;max-width:none;will-change:transform}
+#zoomPane .z{position:absolute;right:10px;bottom:8px;font-size:11px;color:#9aa5bb;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:99px}
+
+/* viewer modal */
+#viewer{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,6,12,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#viewer.open{opacity:1;visibility:visible}
+#viewer .stage{width:75vw;height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.1),opacity .35s}
+#viewer.open .stage{transform:none;opacity:1}
+#viewer .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;border-radius:22px;
+  border:1px solid rgba(255,70,85,.45);background:radial-gradient(circle at 50% 50%,rgba(255,70,85,.2),rgba(10,13,22,.95) 70%);
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(255,70,85,.18);padding:30px}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.65))}
+#viewer .cap{text-align:center}
+#viewer .cap h4{font-size:24px}
+#viewer .cap p{color:var(--muted);margin-top:4px;font-size:14px}
+#viewer .x{position:absolute;top:22px;right:28px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
+#viewer .x:hover{background:var(--red);border-color:var(--red);transform:rotate(90deg)}
+#viewer .x svg{width:22px;height:22px;stroke:#fff}
+
+/* footer */
+footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(0,0,0,.25);padding:34px 0 40px;text-align:center}
+footer .dev{font-size:17px}
+footer .dev b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.7}
+footer .cr{max-width:820px;margin:12px auto 0;font-size:12.5px}
+footer .tg{margin-top:14px;letter-spacing:2px;color:#cfd6e6;font-size:13px}
+#top{position:fixed;right:26px;bottom:26px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;
+  font-size:20px;cursor:pointer;opacity:0;visibility:hidden;transition:.3s;z-index:50;box-shadow:0 8px 24px rgba(255,70,85,.5)}
+#top.show{opacity:1;visibility:visible}
+#top:hover{transform:translateY(-4px)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge"><i></i> Lifetime Level 15 Rewards</span>
+    <h1>Valorant <span>Agent Mastery</span></h1>
+    <div class="tag">Reach Level 15. Unlock the Skin.</div>
+    <p class="sub">Reach Lifetime Level 15 with an agent, then spend 8,000 Kingdom Credits (KC) on that agent's Select-edition sidearm skin.
+      Each playable agent has exactly one Agent Mastery gun skin.</p>
+    <div class="lvl"><b>LV 1</b><div class="track"><div class="fill"></div></div><b class="max">LV 15</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <div class="note"><span class="ic">💡</span><div><b>The short version:</b> you do not need VALORANT Points for these skins. Only Kingdom Credits earned by levelling up agents are required.</div></div>
+  <div class="note warn"><span class="ic">📌</span><div><b>Roster note:</b> the wiki lists 30 playable agents. Agent 08 is an unreleased roster slot and currently has no Agent Mastery rewards.</div></div>
+
+  <section class="panel">
+    <h2>🔫 Skins by weapon</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Search agent, skin or weapon…" autocomplete="off">
+    </div>
+    <div class="chips" id="roleChips"><span class="lab">Role</span></div>
+    <div class="chips" id="gunChips"><span class="lab">Weapon</span></div>
+  </section>
+  <div class="count" id="count"></div>
+
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty">😕 No matching agent found.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="dev">Developed by <b>Tahmidur Rahman Asif</b></div>
+    <p>© 2026 Valorant Agent Mastery Rewards. All rights reserved.</p>
+    <p class="cr">Courtesy: skin images and agent data from the official VALORANT Wiki (checked December 8, 2026).
+      VALORANT and all related assets are property of Riot Games, Inc. This is an unofficial fan page.</p>
+    <p class="tg">REACH LEVEL 15 · UNLOCK THE SKIN</p>
+  </div>
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<div id="zoomPane"><img alt=""><span class="z">2.5× zoom</span></div>
+
+<div id="viewer" aria-hidden="true">
+  <button class="x" id="vx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="stage">
+    <div class="pic"><img id="vimg" alt=""></div>
+    <div class="cap"><h4 id="vt"></h4><p id="vs"></p></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"n": 1, "agent": "Astra", "role": "Controller", "weapon": "Ghost", "skin": "Eclipse", "level": 15, "kc": 8000, "file": "Eclipse Ghost.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Eclipse_Ghost.png", "wiki": "https://wiki.playvalorant.com/en-us/Astra"}, {"n": 2, "agent": "Breach", "role": "Initiator", "weapon": "Frenzy", "skin": "RagnaRocker", "level": 15, "kc": 8000, "file": "RagnaRocker Frenzy.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/RagnaRocker_Frenzy.png", "wiki": "https://wiki.playvalorant.com/en-us/Breach"}, {"n": 3, "agent": "Brimstone", "role": "Controller", "weapon": "Sheriff", "skin": "Peacekeeper", "level": 15, "kc": 8000, "file": "Peacekeeper Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Peacekeeper_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Brimstone"}, {"n": 4, "agent": "Chamber", "role": "Sentinel", "weapon": "Classic", "skin": "Finesse", "level": 15, "kc": 8000, "file": "Finesse Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Finesse_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Chamber"}, {"n": 5, "agent": "Clove", "role": "Controller", "weapon": "Ghost", "skin": "Flutter", "level": 15, "kc": 8000, "file": "Flutter Ghost.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Flutter_Ghost.png", "wiki": "https://wiki.playvalorant.com/en-us/Clove"}, {"n": 6, "agent": "Cypher", "role": "Sentinel", "weapon": "Ghost", "skin": "Hush", "level": 15, "kc": 8000, "file": "Hush Ghost.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Hush_Ghost.png", "wiki": "https://wiki.playvalorant.com/en-us/Cypher"}, {"n": 7, "agent": "Deadlock", "role": "Sentinel", "weapon": "Classic", "skin": "Resolution", "level": 15, "kc": 8000, "file": "Resolution Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Resolution_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Deadlock"}, {"n": 8, "agent": "Fade", "role": "Initiator", "weapon": "Shorty", "skin": "Karabasan", "level": 15, "kc": 8000, "file": "Karabasan Shorty.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Karabasan_Shorty.png", "wiki": "https://wiki.playvalorant.com/en-us/Fade"}, {"n": 9, "agent": "Gekko", "role": "Initiator", "weapon": "Shorty", "skin": "Sidekick", "level": 15, "kc": 8000, "file": "Sidekick Shorty.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Sidekick_Shorty.png", "wiki": "https://wiki.playvalorant.com/en-us/Gekko"}, {"n": 10, "agent": "Harbor", "role": "Controller", "weapon": "Sheriff", "skin": "Wayfarer", "level": 15, "kc": 8000, "file": "Wayfarer Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Wayfarer_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Harbor"}, {"n": 11, "agent": "Hush", "role": "Duelist", "weapon": "Bandit", "skin": "Brainwaves", "level": 15, "kc": 8000, "file": "Brainwaves Bandit.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Brainwaves_Bandit.png", "wiki": "https://wiki.playvalorant.com/en-us/Hush"}, {"n": 12, "agent": "Iso", "role": "Duelist", "weapon": "Sheriff", "skin": "Mythmaker", "level": 15, "kc": 8000, "file": "Mythmaker Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Mythmaker_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Iso"}, {"n": 13, "agent": "Jett", "role": "Duelist", "weapon": "Sheriff", "skin": "Game Over", "level": 15, "kc": 8000, "file": "Game Over Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Game_Over_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Jett"}, {"n": 14, "agent": "KAY/O", "role": "Initiator", "weapon": "Classic", "skin": "FIRE/arm", "level": 15, "kc": 8000, "file": "FIREarm Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/FIREarm_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/KAY%2FO"}, {"n": 15, "agent": "Killjoy", "role": "Sentinel", "weapon": "Shorty", "skin": "Wunderkind", "level": 15, "kc": 8000, "file": "Wunderkind Shorty.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Wunderkind_Shorty.png", "wiki": "https://wiki.playvalorant.com/en-us/Killjoy"}, {"n": 16, "agent": "Miks", "role": "Controller", "weapon": "Classic", "skin": "Headbanger", "level": 15, "kc": 8000, "file": "Headbanger Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Headbanger_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Miks"}, {"n": 17, "agent": "Neon", "role": "Duelist", "weapon": "Frenzy", "skin": "Live Wire", "level": 15, "kc": 8000, "file": "Live Wire Frenzy.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Live_Wire_Frenzy.png", "wiki": "https://wiki.playvalorant.com/en-us/Neon"}, {"n": 18, "agent": "Omen", "role": "Controller", "weapon": "Ghost", "skin": "Soul Silencer", "level": 15, "kc": 8000, "file": "Soul Silencer Ghost.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Soul_Silencer_Ghost.png", "wiki": "https://wiki.playvalorant.com/en-us/Omen"}, {"n": 19, "agent": "Phoenix", "role": "Duelist", "weapon": "Frenzy", "skin": "Spitfire", "level": 15, "kc": 8000, "file": "Spitfire Frenzy.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Spitfire_Frenzy.png", "wiki": "https://wiki.playvalorant.com/en-us/Phoenix"}, {"n": 20, "agent": "Raze", "role": "Duelist", "weapon": "Classic", "skin": "Pistolinha", "level": 15, "kc": 8000, "file": "Pistolinha Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Pistolinha_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Raze"}, {"n": 21, "agent": "Reyna", "role": "Duelist", "weapon": "Ghost", "skin": "Vendetta", "level": 15, "kc": 8000, "file": "Vendetta Ghost.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Vendetta_Ghost.png", "wiki": "https://wiki.playvalorant.com/en-us/Reyna"}, {"n": 22, "agent": "Sage", "role": "Sentinel", "weapon": "Classic", "skin": "Final Chamber", "level": 15, "kc": 8000, "file": "Final Chamber Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Final_Chamber_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Sage"}, {"n": 23, "agent": "Skye", "role": "Initiator", "weapon": "Frenzy", "skin": "Swooping", "level": 15, "kc": 8000, "file": "Swooping Frenzy.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Swooping_Frenzy.png", "wiki": "https://wiki.playvalorant.com/en-us/Skye"}, {"n": 24, "agent": "Sova", "role": "Initiator", "weapon": "Sheriff", "skin": "Protektor", "level": 15, "kc": 8000, "file": "Protektor Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Protektor_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Sova"}, {"n": 25, "agent": "Tejo", "role": "Initiator", "weapon": "Shorty", "skin": "Hard Bargain", "level": 15, "kc": 8000, "file": "Hard Bargain Shorty.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Hard_Bargain_Shorty.png", "wiki": "https://wiki.playvalorant.com/en-us/Tejo"}, {"n": 26, "agent": "Veto", "role": "Sentinel", "weapon": "Sheriff", "skin": "Enforcer", "level": 15, "kc": 8000, "file": "Enforcer Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Enforcer_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Veto"}, {"n": 27, "agent": "Viper", "role": "Controller", "weapon": "Shorty", "skin": "Snakebite", "level": 15, "kc": 8000, "file": "Snakebite Shorty.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Snakebite_Shorty.png", "wiki": "https://wiki.playvalorant.com/en-us/Viper"}, {"n": 28, "agent": "Vyse", "role": "Sentinel", "weapon": "Classic", "skin": "Steel Resolve", "level": 15, "kc": 8000, "file": "Steel Resolve Classic.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Steel_Resolve_Classic.png", "wiki": "https://wiki.playvalorant.com/en-us/Vyse"}, {"n": 29, "agent": "Waylay", "role": "Duelist", "weapon": "Frenzy", "skin": "Kaleidoscope", "level": 15, "kc": 8000, "file": "Kaleidoscope Frenzy.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Kaleidoscope_Frenzy.png", "wiki": "https://wiki.playvalorant.com/en-us/Waylay"}, {"n": 30, "agent": "Yoru", "role": "Duelist", "weapon": "Sheriff", "skin": "Death Wish", "level": 15, "kc": 8000, "file": "Death Wish Sheriff.png", "url": "https://wiki.playvalorant.com/en-us/Special:FilePath/Death_Wish_Sheriff.png", "wiki": "https://wiki.playvalorant.com/en-us/Yoru"}];
+const KC = 8000, LEVEL = 15;
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("en-US");
+
+let role = "All", gun = "All", query = "";
+
+/* stats */
+const weapons = [...new Set(DATA.map(d => d.weapon))].sort();
+const roles = [...new Set(DATA.map(d => d.role))].sort();
+$("#stats").innerHTML = [
+  [DATA.length, "Playable agents"], [DATA.length, "Mastery skins"], ["Lv " + LEVEL, "Unlock level"],
+  [fmt(KC) + " KC", "Cost per skin"], [fmt(KC * DATA.length) + " KC", "Total for all " + DATA.length]
+].map(s => `<div class="stat"><div class="n">${s[0]}</div><div class="l">${s[1]}</div></div>`).join("");
+
+/* weapon bars */
+$("#bars").innerHTML = weapons.map(w => {
+  const c = DATA.filter(d => d.weapon === w).length;
+  return `<div class="bar"><span>${w}</span><div class="t"><i data-w="${c / 7 * 100}"></i></div><em>${c}</em></div>`;
+}).join("");
+setTimeout(() => document.querySelectorAll(".bar i").forEach(i => i.style.width = i.dataset.w + "%"), 300);
+
+/* chips */
+function makeChips(box, items, setter, key) {
+  ["All", ...items].forEach(v => {
+    const b = document.createElement("button");
+    b.className = "chip" + (v === "All" ? " on" : ""); b.textContent = v;
+    b.onclick = () => { box.querySelectorAll(".chip").forEach(c => c.classList.remove("on")); b.classList.add("on"); setter(v); render(); };
+    box.appendChild(b);
+  });
+}
+makeChips($("#roleChips"), roles, v => role = v);
+makeChips($("#gunChips"), weapons, v => gun = v);
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
+
+/* cards */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+
+function render() {
+  const list = DATA.filter(d => (role === "All" || d.role === role) && (gun === "All" || d.weapon === gun) &&
+    (!query || (d.agent + " " + d.skin + " " + d.weapon + " " + d.role).toLowerCase().includes(query)));
+  $("#count").textContent = `Showing ${list.length} of ${DATA.length} agents · sorted A–Z`;
+  $("#empty").style.display = list.length ? "none" : "block";
+  $("#grid").innerHTML = list.map(d => {
+    return `<article class="card" data-id="${d.n}">
+      <span class="no">#${String(d.n).padStart(2, "0")}</span><span class="lvbadge">LV ${LEVEL}</span>
+      <figure class="imgbox" data-fallback="${d.skin} ${d.weapon}">
+        <img class="main" src="${d.url}" alt="${d.skin} ${d.weapon}" loading="lazy" referrerpolicy="no-referrer">
+        <div class="lens"></div><span class="hint">Hover to zoom · click to enlarge</span>
+      </figure>
+      <div class="info">
+        <div class="agent"><h3>${d.agent}</h3><span class="role ${d.role}">${d.role}</span></div>
+        <div class="skin">${d.skin} ${d.weapon}<small>Select-edition sidearm skin</small></div>
+        <div class="meta"><span class="kc">🪙 ${fmt(d.kc)} KC</span>
+          <span class="links"><a href="${d.wiki}" target="_blank" rel="noopener">Wiki</a><a href="${d.url}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Image</a></span></div>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll(".card").forEach(c => { io.observe(c); setupZoom(c); });
+}
+
+/* hover zoom (mirror pane) */
+const pane = $("#zoomPane"), pimg = pane.querySelector("img");
+const Z = 2.5, PW = 460, PH = 320;
+function setupZoom(card) {
+  const box = card.querySelector(".imgbox"), lens = box.querySelector(".lens"), img = box.querySelector("img.main");
+  img.addEventListener("error", () => box.classList.add("fail"));
+  let r;
+  box.addEventListener("mouseenter", () => {
+    if (box.classList.contains("fail")) return;
+    r = box.getBoundingClientRect();
+    const lw = PW / Z, lh = PH / Z;
+    lens.style.width = lw + "px"; lens.style.height = lh + "px"; lens.style.display = "block";
+    pimg.src = img.currentSrc || img.src;
+    /* mirror of the box's contain-layout, scaled by Z — uses the main image's displayed size */
+    const ir = img.getBoundingClientRect();
+    pimg.dataset.ox = ir.left - r.left; pimg.dataset.oy = ir.top - r.top;
+    pimg.style.width = ir.width * Z + "px"; pimg.style.height = ir.height * Z + "px";
+    const gap = 18; let left = r.right + gap;
+    if (left + PW > innerWidth - 8) left = r.left - gap - PW;
+    if (left < 8) left = Math.max(8, innerWidth - PW - 8);
+    let top = Math.min(Math.max(8, r.top - (PH - r.height) / 2), innerHeight - PH - 8);
+    pane.style.left = left + "px"; pane.style.top = top + "px"; pane.style.display = "block";
+    box._lw = lw; box._lh = lh;
+  });
+  box.addEventListener("mousemove", e => {
+    if (pane.style.display !== "block") return;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const lx = Math.min(Math.max(x - box._lw / 2, 0), r.width - box._lw);
+    const ly = Math.min(Math.max(y - box._lh / 2, 0), r.height - box._lh);
+    lens.style.left = lx + "px"; lens.style.top = ly + "px";
+    const ox = +pimg.dataset.ox, oy = +pimg.dataset.oy;
+    pimg.style.transform = `translate(${-(lx * Z) + ox * Z}px, ${-(ly * Z) + oy * Z}px)`;
+  });
+  box.addEventListener("mouseleave", () => { lens.style.display = "none"; pane.style.display = "none"; });
+  box.addEventListener("click", () => { if (!box.classList.contains("fail")) openViewer(+card.dataset.id); });
+}
+
+/* click viewer */
+const viewer = $("#viewer");
+function openViewer(n) {
+  const d = DATA.find(x => x.n === n);
+  $("#vimg").src = d.url; $("#vimg").alt = d.skin + " " + d.weapon;
+  $("#vt").textContent = d.skin + " " + d.weapon;
+  $("#vs").textContent = `${d.agent} · ${d.role} · Level ${LEVEL} · ${fmt(d.kc)} KC`;
+  pane.style.display = "none";
+  viewer.classList.add("open"); viewer.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeViewer() {
+  viewer.classList.remove("open"); viewer.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("#vx").onclick = closeViewer;
+viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
+
+/* back to top */
+const topBtn = $("#top");
+addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 500));
+topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+render();
+</script>
+</body>
+</html>
